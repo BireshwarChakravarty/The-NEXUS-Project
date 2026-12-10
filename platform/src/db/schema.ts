@@ -65,8 +65,8 @@ export const organizations = pgTable("organizations", {
   name: text("name").notNull(),
   /** White-label: the name clients see on portals and exports. */
   brandName: text("brand_name").notNull(),
-  primaryColor: text("primary_color").notNull().default("#A8FF00"),
-  accentColor: text("accent_color").notNull().default("#4D8FFF"),
+  primaryColor: text("primary_color").notNull().default("#2B50D9"),
+  accentColor: text("accent_color").notNull().default("#0F6B5C"),
   logoUrl: text("logo_url"),
   /** Reserved for custom-domain routing of client portals (Phase 1b). */
   customDomain: text("custom_domain"),

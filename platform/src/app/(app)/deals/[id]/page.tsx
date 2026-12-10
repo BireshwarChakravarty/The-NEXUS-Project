@@ -88,7 +88,7 @@ export default async function DealPage({ params }: PageProps<"/deals/[id]">) {
                     <Link className="font-medium hover:underline" href={`/surveys/${s.id}`}>
                       {s.title}
                     </Link>
-                    <span className={s.published ? "badge badge-lime" : "badge"}>{s.published ? "Shared" : "Draft"}</span>
+                    <span className={s.published ? "badge badge-green" : "badge"}>{s.published ? "Shared" : "Draft"}</span>
                   </li>
                 ))}
               </ul>
@@ -185,7 +185,7 @@ export default async function DealPage({ params }: PageProps<"/deals/[id]">) {
               {deal.activities.map((a) => (
                 <li key={a.id} className="text-sm">
                   <div className="flex items-center gap-2 text-xs text-faint">
-                    <span className={a.type === "client_feedback" ? "badge badge-lime" : a.type === "ai" ? "badge badge-blue" : "badge"}>
+                    <span className={a.type === "client_feedback" ? "badge badge-green" : a.type === "ai" ? "badge badge-blue" : "badge"}>
                       {ACTIVITY_LABEL[a.type]}
                     </span>
                     <span>{a.user?.name ?? "Client"}</span>

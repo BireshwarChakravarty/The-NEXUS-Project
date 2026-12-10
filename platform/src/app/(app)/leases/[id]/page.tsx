@@ -173,7 +173,7 @@ export default async function LeasePage({ params }: PageProps<"/leases/[id]">) {
               <ul className="space-y-2 text-sm">
                 {a.renewal_options.map((o, i) => (
                   <li key={`r${i}`}>
-                    <span className="badge badge-lime mr-2">Renewal</span>
+                    <span className="badge badge-green mr-2">Renewal</span>
                     {o.term}; notice: {o.notice_requirement ?? "—"}; rent: {o.rent_basis ?? "—"}
                     {ref(o.section_ref)}
                   </li>

@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Leases" };
 const STATUS: Record<string, string> = {
   uploaded: "badge",
   processing: "badge badge-amber",
-  done: "badge badge-lime",
+  done: "badge badge-green",
   error: "badge badge-coral",
 };
 

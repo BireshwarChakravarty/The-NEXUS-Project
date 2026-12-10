@@ -12,48 +12,29 @@ export async function generateMetadata({ params }: PageProps<"/s/[token]">): Pro
   };
 }
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
-/** Architectural placeholder when a listing has no photo: brand-tinted, with the building's initials. */
+/** Placeholder when a listing has no photo: a quiet, brand-tinted skyline. */
 function Placeholder({ name }: { name: string }) {
-  const letters = name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0]!.toUpperCase())
-    .join("");
   return (
     <div
-      className="relative h-full min-h-[240px] overflow-hidden"
-      style={{
-        background:
-          "linear-gradient(160deg, color-mix(in srgb, var(--brand) 22%, #0b0b1c) 0%, #08081a 70%), #08081a",
-      }}
-      aria-hidden
+      className="relative h-full min-h-[220px] overflow-hidden"
+      style={{ background: "linear-gradient(180deg, color-mix(in srgb, var(--brand) 6%, #fff), color-mix(in srgb, var(--brand) 14%, #fff))" }}
+      role="img"
+      aria-label={`${name} (no photo)`}
     >
-      <div
-        className="absolute inset-0 opacity-50"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-          maskImage: "linear-gradient(180deg, transparent, #000 60%)",
-        }}
-      />
-      <div className="absolute right-[12%] bottom-0 flex items-end gap-2">
-        {[62, 88, 74].map((h, i) => (
+      <div className="absolute inset-x-0 bottom-0 flex items-end justify-center gap-2.5">
+        {[96, 150, 122, 70].map((h, i) => (
           <div
             key={i}
-            className="w-10 rounded-t-sm border border-b-0 border-white/15 bg-white/[0.04] md:w-14"
+            className="w-11 rounded-t-[3px] md:w-12"
             style={{
-              height: `${h * 2}px`,
-              backgroundImage: "linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px)",
-              backgroundSize: "100% 14px",
+              height: `${h}px`,
+              background: `color-mix(in srgb, var(--brand) ${18 + i * 6}%, #fff)`,
+              backgroundImage: "linear-gradient(rgba(255,255,255,.55) 1px, transparent 1px)",
+              backgroundSize: "100% 12px",
             }}
           />
         ))}
       </div>
-      <span className="h-display absolute top-6 left-6 text-[5rem] leading-none text-white/[0.14]">{letters}</span>
     </div>
   );
 }
@@ -72,61 +53,54 @@ export default async function PublicSurveyPage({ params }: PageProps<"/s/[token]
     "--brand": brand.primaryColor,
     "--brand-ink": readableOn(brand.primaryColor),
   } as React.CSSProperties;
-  const prepared = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" }).format(new Date());
+  const prepared = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric" }).format(new Date());
 
   return (
-    <div style={style} className="atmosphere min-h-screen bg-bg">
-      <div className="h-1" style={{ background: brand.primaryColor }} />
+    <div style={style} className="min-h-screen bg-[#fafafa]">
       <header className="site-header">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 md:px-10">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4 md:px-8">
           {brand.logoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={brand.logoUrl} alt={brand.name} className="h-8 w-auto" />
+            <img src={brand.logoUrl} alt={brand.name} className="h-7 w-auto" />
           ) : (
-            <span className="font-serif text-2xl">{brand.name}</span>
+            <span className="flex items-center gap-2 text-[15px] font-semibold tracking-tight">
+              <span className="size-5 rounded-[5px]" style={{ background: "var(--brand)" }} />
+              {brand.name}
+            </span>
           )}
-          <span className="font-mono text-[10.5px] tracking-[0.16em] text-faint uppercase">Market survey · {prepared}</span>
+          <span className="text-sm text-muted">Market survey</span>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5 md:px-10">
-        <section className="rise py-20 md:py-28">
-          <p className="eyebrow mb-6">Prepared for · {survey.deal.name}</p>
-          <h1 className="h-display max-w-4xl text-[3.2rem] leading-[0.98] md:text-[5.4rem]">{survey.title}</h1>
-          {survey.intro ? <p className="lede mt-8 max-w-2xl whitespace-pre-wrap">{survey.intro}</p> : null}
-          <div className="mt-12 grid max-w-3xl grid-cols-2 border-t border-line pt-6 text-sm md:grid-cols-3">
-            <div>
-              <p className="text-faint">Options</p>
-              <p className="h-num mt-1 text-4xl">{pad(survey.items.length)}</p>
-            </div>
-            <div>
-              <p className="text-faint">Prepared by</p>
-              <p className="mt-2 font-serif text-xl">{brand.name}</p>
-            </div>
-            <div className="col-span-2 mt-6 md:col-span-1 md:mt-0">
-              <p className="text-faint">How to respond</p>
-              <p className="mt-2 leading-relaxed text-muted">
-                Mark each option and add a note. Your broker sees it right away.
-              </p>
-            </div>
+      <main className="mx-auto max-w-5xl px-5 md:px-8">
+        <section className="py-12 md:py-16">
+          <p className="text-sm font-medium" style={{ color: "var(--brand)" }}>
+            Prepared for {survey.deal.name}
+          </p>
+          <h1 className="h-display mt-2 text-[2.25rem] md:text-[3rem]">{survey.title}</h1>
+          {survey.intro ? <p className="lede mt-4 max-w-2xl whitespace-pre-wrap">{survey.intro}</p> : null}
+          <div className="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-sm">
+            <p>
+              <span className="text-muted">Options </span>
+              <span className="font-medium">{survey.items.length}</span>
+            </p>
+            <p>
+              <span className="text-muted">Prepared by </span>
+              <span className="font-medium">{brand.name}</span>
+            </p>
+            <p>
+              <span className="text-muted">Date </span>
+              <span className="font-medium">{prepared}</span>
+            </p>
           </div>
-          {survey.items.length > 1 ? (
-            <nav aria-label="Options" className="mt-14 flex flex-wrap gap-2">
-              {survey.items.map((item, idx) => (
-                <a
-                  key={item.id}
-                  href={`#option-${idx + 1}`}
-                  className="rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors hover:border-white/25 hover:text-text"
-                >
-                  <span className="mr-2 font-mono text-[11px] text-faint">{pad(idx + 1)}</span>
-                  {item.property.name}
-                </a>
-              ))}
-            </nav>
-          ) : null}
+          <p className="alert mt-8 max-w-2xl border-line bg-white text-muted">
+            Mark each option <span className="font-medium text-text">Shortlist</span>,{" "}
+            <span className="font-medium text-text">Maybe</span> or <span className="font-medium text-text">Pass</span> and add
+            any comments. Your broker sees your response right away.
+          </p>
         </section>
 
-        <ol className="space-y-10 pb-24 md:space-y-14">
+        <ol className="space-y-6 pb-20">
           {survey.items.map((item, idx) => {
             const p = item.property;
             const mapHref =
@@ -135,80 +109,75 @@ export default async function PublicSurveyPage({ params }: PageProps<"/s/[token]
                 : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.address} ${p.city ?? ""}`)}`;
             const specs: [string, string][] = [
               ["Available", p.availableRsf != null ? `${num(p.availableRsf)} RSF` : "TBC"],
-              ["Asking rent", p.askingRentPsf != null ? `${money(p.askingRentPsf)} /RSF/yr` : "TBC"],
+              ["Asking rent", p.askingRentPsf != null ? `${money(p.askingRentPsf)}/RSF/yr` : "TBC"],
               ["Lease type", p.leaseType ?? "TBC"],
               ["Class / built", `${p.buildingClass ?? "—"}${p.yearBuilt ? ` · ${p.yearBuilt}` : ""}`],
             ];
-            if (p.opexPsf != null) specs.push(["Operating expenses", `${money(p.opexPsf)} /RSF/yr`]);
+            if (p.opexPsf != null) specs.push(["Operating expenses", `${money(p.opexPsf)}/RSF/yr`]);
             if (p.parkingRatio) specs.push(["Parking", p.parkingRatio]);
             if (p.floors) specs.push(["Floors", p.floors]);
             return (
-              <li key={item.id} id={`option-${idx + 1}`} className="reveal card overflow-hidden">
-                <div className="grid lg:grid-cols-[1.55fr_1fr]">
+              <li key={item.id} id={`option-${idx + 1}`} className="card overflow-hidden">
+                <div className="grid lg:grid-cols-[1.6fr_1fr]">
                   <article>
-                    <div className="grid md:grid-cols-[0.9fr_1.1fr]">
-                      <div className="border-b border-line md:border-r md:border-b-0">
+                    <div className="grid sm:grid-cols-[0.85fr_1.15fr]">
+                      <div className="border-b border-line sm:border-r sm:border-b-0">
                         {p.imageUrl ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={p.imageUrl} alt={p.name} className="h-full min-h-[240px] w-full object-cover" />
+                          <img src={p.imageUrl} alt={p.name} className="h-full min-h-[220px] w-full object-cover" />
                         ) : (
                           <Placeholder name={p.name} />
                         )}
                       </div>
-                      <div className="p-7 md:p-9">
-                        <p className="font-mono text-[11px] tracking-[0.16em] uppercase" style={{ color: "var(--brand)" }}>
-                          Option {pad(idx + 1)}
+                      <div className="p-6">
+                        <p className="text-[13px] font-medium" style={{ color: "var(--brand)" }}>
+                          Option {idx + 1} of {survey.items.length}
                         </p>
-                        <h2 className="h-display mt-3 text-[2.4rem] md:text-[2.9rem]">{p.name}</h2>
-                        <p className="mt-1 text-muted">{[p.address, p.city, p.submarket].filter(Boolean).join(" · ")}</p>
-                        <a className="link mt-4 inline-block text-sm" href={mapHref} target="_blank" rel="noopener noreferrer">
+                        <h2 className="mt-1 text-[1.6rem] font-semibold tracking-tight">{p.name}</h2>
+                        <p className="mt-0.5 text-[0.95rem] text-muted">
+                          {[p.address, p.city, p.submarket].filter(Boolean).join(" · ")}
+                        </p>
+                        <a className="link mt-3 inline-block text-sm" href={mapHref} target="_blank" rel="noopener noreferrer">
                           View on map
                         </a>
                       </div>
                     </div>
-                    <div className="border-t border-line p-7 md:p-9">
-                      {p.aiHeadline ? (
-                        <p className="border-l-2 pl-5 font-serif text-[1.45rem] leading-snug italic" style={{ borderColor: "var(--brand)" }}>
-                          {p.aiHeadline}
-                        </p>
-                      ) : null}
-                      {p.aiCommentary ? <p className="mt-4 max-w-2xl leading-relaxed text-muted">{p.aiCommentary}</p> : null}
-                      <dl className="mt-8 grid grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-4">
+                    <div className="border-t border-line p-6">
+                      {p.aiHeadline ? <p className="text-[1.05rem] font-semibold tracking-tight">{p.aiHeadline}</p> : null}
+                      {p.aiCommentary ? <p className="mt-1.5 max-w-2xl leading-relaxed text-muted">{p.aiCommentary}</p> : null}
+                      <dl className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
                         {specs.map(([k, v]) => (
-                          <div key={k} className="border-t border-line pt-3">
-                            <dt className="text-xs text-faint">{k}</dt>
-                            <dd className="mt-1">{v}</dd>
+                          <div key={k} className="rounded-lg bg-surface px-3 py-2.5">
+                            <dt className="text-xs text-muted">{k}</dt>
+                            <dd className="mt-0.5 text-sm font-medium">{v}</dd>
                           </div>
                         ))}
                       </dl>
                       {p.aiHighlights?.length ? (
-                        <ul className="mt-7 flex flex-wrap gap-2">
+                        <ul className="mt-5 flex flex-wrap gap-1.5">
                           {p.aiHighlights.map((h, i) => (
-                            <li key={i} className="badge px-3 py-1 text-[0.75rem]">
+                            <li key={i} className="badge">
                               {h}
                             </li>
                           ))}
                         </ul>
                       ) : null}
                       {p.amenities ? (
-                        <p className="mt-6 text-sm text-muted">
-                          <span className="text-faint">Amenities · </span>
+                        <p className="mt-4 text-sm text-muted">
+                          <span className="font-medium text-text">Amenities: </span>
                           {p.amenities}
                         </p>
                       ) : null}
                       {item.brokerNote ? (
-                        <div className="mt-7 rounded-2xl border border-line bg-white/[0.025] p-5">
-                          <p className="font-mono text-[10.5px] tracking-[0.14em] text-faint uppercase">Broker&apos;s note</p>
-                          <p className="mt-2 leading-relaxed">{item.brokerNote}</p>
+                        <div className="mt-5 rounded-lg border-l-2 bg-surface px-4 py-3" style={{ borderColor: "var(--brand)" }}>
+                          <p className="text-xs font-medium text-muted">Note from your broker</p>
+                          <p className="mt-1 text-sm leading-relaxed">{item.brokerNote}</p>
                         </div>
                       ) : null}
                     </div>
                   </article>
-                  <div
-                    className="border-t border-line p-7 md:p-9 lg:border-t-0 lg:border-l"
-                    style={{ background: "color-mix(in srgb, var(--brand) 4%, rgba(255,255,255,.01))" }}
-                  >
-                    <div className="lg:sticky lg:top-28">
+                  <div className="border-t border-line bg-[#fbfbfc] p-6 lg:border-t-0 lg:border-l">
+                    <div className="lg:sticky lg:top-24">
                       <Feedback
                         token={token}
                         itemId={item.id}
@@ -225,9 +194,9 @@ export default async function PublicSurveyPage({ params }: PageProps<"/s/[token]
         </ol>
       </main>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-10 text-xs text-faint md:px-10">
-          <p className="font-serif text-lg text-muted">{brand.name}</p>
+      <footer className="border-t border-line bg-white">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-xs text-faint md:px-8">
+          <p className="text-sm font-medium text-text">{brand.name}</p>
           <p>
             {brand.replyToEmail ? (
               <>

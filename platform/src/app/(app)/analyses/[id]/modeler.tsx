@@ -254,7 +254,7 @@ export function Modeler({
       {result.rows ? (
         <>
           <section className="card p-5" aria-label="Results">
-            <h2 className="h-display mb-4 text-xl">Results</h2>
+            <h2 className="mb-4 text-[0.95rem] font-semibold tracking-tight">Results</h2>
             <div className="overflow-x-auto">
               <table className="table min-w-[720px]">
                 <thead>
@@ -272,7 +272,7 @@ export function Modeler({
                 <tbody>
                   {result.rows.map((r, i) => (
                     <tr key={i}>
-                      <td>{r.isBest ? <span className="badge badge-lime">#1 Best</span> : `#${r.rank}`}</td>
+                      <td>{r.isBest ? <span className="badge badge-green">#1 Best</span> : `#${r.rank}`}</td>
                       <td className="font-medium">{r.analysis.name}</td>
                       <td className="num">{money(r.analysis.netPresentCost)}</td>
                       <td className="num">{psf(r.analysis.netEffectiveRentPsf)}</td>
@@ -289,9 +289,9 @@ export function Modeler({
               {result.rows.map((r, i) => (
                 <div key={i} className="flex items-center gap-3 text-xs">
                   <span className="w-32 truncate text-muted">{r.analysis.name}</span>
-                  <span className="h-3 flex-1 overflow-hidden rounded-full bg-white/5">
+                  <span className="h-3 flex-1 overflow-hidden rounded-full bg-ink/5">
                     <span
-                      className={`block h-full rounded-full ${r.isBest ? "bg-lime" : "bg-blue"}`}
+                      className={`block h-full rounded-full ${r.isBest ? "bg-accent" : "bg-blue"}`}
                       style={{ width: `${maxNpc ? (r.analysis.netPresentCost / maxNpc) * 100 : 0}%` }}
                     />
                   </span>
@@ -304,7 +304,7 @@ export function Modeler({
           {sel ? (
             <section className="card p-5" aria-label="Annual cash flows">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <h2 className="h-display text-xl">Annual cash flows</h2>
+                <h2 className="text-[0.95rem] font-semibold tracking-tight">Annual cash flows</h2>
                 <select
                   className="select w-auto no-print"
                   aria-label="Proposal to show"
@@ -376,7 +376,7 @@ export function Modeler({
                 <p className="eyebrow mb-1" style={{ color: "var(--blue)" }}>
                   Claude · Financial narrative
                 </p>
-                <h2 className="h-display text-xl">Explain this comparison for the client</h2>
+                <h2 className="text-[0.95rem] font-semibold tracking-tight">Explain this comparison for the client</h2>
               </div>
               {canEdit ? (
                 <button

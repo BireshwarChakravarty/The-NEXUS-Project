@@ -15,7 +15,7 @@ const LINKS = [
 export function NavLinks() {
   const path = usePathname();
   return (
-    <nav className="flex items-center gap-6 overflow-x-auto md:gap-8" aria-label="Main">
+    <nav className="-mx-1 flex items-center gap-0.5 overflow-x-auto" aria-label="Main">
       {LINKS.map((l) => {
         const active = path === l.href || path.startsWith(`${l.href}/`);
         return (

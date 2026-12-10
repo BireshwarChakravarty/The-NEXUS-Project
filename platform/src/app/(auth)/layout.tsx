@@ -1,44 +1,40 @@
-import { Wordmark } from "@/components/brand";
+import { Check, Wordmark } from "@/components/brand";
+import { SurveyCard } from "@/components/marketing-visuals";
 
 const POINTS = [
-  ["01", "Branded market surveys your clients respond to"],
-  ["02", "Lease proposals compared on net present cost"],
-  ["03", "Leases abstracted by Claude, every term cited"],
+  "Branded market surveys your clients respond to",
+  "Lease proposals compared on net present cost",
+  "Leases abstracted by Claude, every term cited to its page",
 ];
 
 export default function AuthLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
-      <aside className="relative hidden overflow-hidden border-r border-line lg:flex lg:flex-col lg:justify-between lg:p-14">
-        <div className="glow top-[-10%] right-[-20%] h-[520px] w-[520px] opacity-35" />
-        <div className="glow bottom-[-20%] left-[-10%] h-[420px] w-[420px] opacity-30" style={{ background: "rgba(91,151,255,.25)" }} />
-        <Wordmark className="text-[2rem]" />
-        <div className="relative">
-          <p className="eyebrow fade-in mb-6">For tenant-rep brokers</p>
-          <p className="h-display rise text-[4.2rem] xl:text-[5rem]">
-            Advise more.
-            <br />
-            <em>Assemble less.</em>
+    <div className="grid min-h-screen lg:grid-cols-2">
+      <main className="flex flex-col px-6 py-8 md:px-12">
+        <Wordmark />
+        <div className="flex flex-1 items-center justify-center py-12">
+          <div className="rise w-full max-w-[380px]">{children}</div>
+        </div>
+        <p className="text-xs text-faint">© {new Date().getFullYear()} Nexus</p>
+      </main>
+      <aside className="canvas-dots relative hidden overflow-hidden border-l border-line lg:flex lg:flex-col lg:justify-center lg:px-16">
+        <div className="mx-auto w-full max-w-[460px]">
+          <p className="h-display text-[2rem]">
+            The deal platform for tenant-rep brokers. <em>Pipeline, surveys, lease analysis and AI in one place.</em>
           </p>
-          <ul className="rise d2 mt-12 max-w-md border-t border-line">
-            {POINTS.map(([n, t]) => (
-              <li key={n} className="flex gap-5 border-b border-line py-4 text-[0.95rem] text-muted">
-                <span className="kicker-num pt-1">{n}</span>
-                {t}
+          <ul className="mt-8 space-y-3">
+            {POINTS.map((p) => (
+              <li key={p} className="flex items-start gap-2.5 text-[0.95rem] text-muted">
+                <Check className="mt-0.5 shrink-0 text-accent" />
+                {p}
               </li>
             ))}
           </ul>
-        </div>
-        <p className="relative text-xs text-faint">Lease economics follow the CCIM comparative method. AI by Claude.</p>
-      </aside>
-      <main className="flex items-center justify-center px-6 py-16">
-        <div className="rise d1 w-full max-w-[420px]">
-          <div className="mb-12 lg:hidden">
-            <Wordmark className="text-[1.8rem]" />
+          <div className="mt-12">
+            <SurveyCard />
           </div>
-          {children}
         </div>
-      </main>
+      </aside>
     </div>
   );
 }

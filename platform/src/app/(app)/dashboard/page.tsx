@@ -6,7 +6,7 @@ import { listDeals } from "@/lib/dal/deals";
 import { getDb, schema } from "@/db";
 import { DEAL_STAGES } from "@/db/schema";
 import { STAGE_META, isStalled, daysSince } from "@/lib/stages";
-import { Empty, PageHeader, StageBadge, Stat, StatBand } from "@/components/ui";
+import { Empty, PageHeader, Section, StageBadge, Stat, StatBand } from "@/components/ui";
 import { Arrow } from "@/components/brand";
 import { relative } from "@/lib/format";
 
@@ -35,21 +35,15 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
   return (
     <>
       {welcome ? (
-        <p className="alert alert-ok rise mb-8">
-          Workspace created. Start by importing your listings, then open your first deal.
-        </p>
+        <p className="alert alert-ok mb-6">Workspace created. Start by importing your listings, then open your first deal.</p>
       ) : null}
-      {denied ? <p className="alert alert-error mb-8">Your role doesn&apos;t allow that page.</p> : null}
+      {denied ? <p className="alert alert-error mb-6">Your role doesn&apos;t allow that page.</p> : null}
       <PageHeader
-        eyebrow={`${today()} · ${user.org.brandName}`}
-        title={
-          <>
-            Good to see you, <em>{user.name.split(" ")[0]}.</em>
-          </>
-        }
+        eyebrow={today()}
+        title={`Good to see you, ${user.name.split(" ")[0]}`}
         description={
           open.length
-            ? `You have ${open.length} open ${open.length === 1 ? "deal" : "deals"}${stalled.length ? `, and ${stalled.length} ${stalled.length === 1 ? "needs" : "need"} a nudge` : ", all moving"}.`
+            ? `You have ${open.length} open ${open.length === 1 ? "deal" : "deals"}${stalled.length ? `. ${stalled.length} ${stalled.length === 1 ? "needs" : "need"} a follow-up.` : ", all moving."}`
             : "Your pipeline is empty. Open a deal to get started."
         }
         actions={
@@ -59,23 +53,22 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
         }
       />
 
-      <div className="rise d2">
-        <StatBand>
-          <Stat label="Open deals" value={open.length} tone="lime" />
-          <Stat label="Quiet for 14+ days" value={stalled.length} tone={stalled.length ? "coral" : "plain"} />
-          <Stat label="Closed won" value={won} />
-          <Stat label="Deals all-time" value={deals.length} />
-        </StatBand>
-      </div>
+      <StatBand>
+        <Stat label="Open deals" value={open.length} />
+        <Stat label="Need follow-up" value={stalled.length} tone={stalled.length ? "coral" : "plain"} hint="No activity in 14+ days" />
+        <Stat label="Closed won" value={won} tone={won ? "green" : "plain"} />
+        <Stat label="Deals all-time" value={deals.length} />
+      </StatBand>
 
-      <div className="mt-16 grid gap-x-16 gap-y-16 lg:grid-cols-[1.15fr_1fr]">
-        <section className="reveal">
-          <div className="mb-6 flex items-baseline justify-between">
-            <h2 className="h-display text-[2rem]">Pipeline</h2>
-            <Link href="/deals" className="link-quiet text-sm text-muted hover:text-text">
+      <div className="mt-6 grid gap-4 lg:grid-cols-[1.2fr_1fr] lg:gap-6">
+        <Section
+          title="Pipeline"
+          actions={
+            <Link href="/deals" className="text-sm text-muted hover:text-text">
               Open board →
             </Link>
-          </div>
+          }
+        >
           {deals.length === 0 ? (
             <Empty>
               No deals yet.{" "}
@@ -85,105 +78,84 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
               .
             </Empty>
           ) : (
-            <ul className="hairline-list border-y border-line">
-              {openStages.map((s, i) => {
+            <ul className="space-y-3.5">
+              {openStages.map((s) => {
                 const n = deals.filter((d) => d.stage === s).length;
                 return (
-                  <li key={s} className="grid grid-cols-[28px_120px_1fr_40px] items-center gap-4 py-4 text-sm">
-                    <span className="kicker-num">{String(i + 1).padStart(2, "0")}</span>
+                  <li key={s} className="grid grid-cols-[112px_1fr_28px] items-center gap-4 text-sm">
                     <span className={n ? "text-text" : "text-faint"}>{STAGE_META[s].label}</span>
-                    <span className="h-[3px] overflow-hidden rounded-full bg-white/[0.06]">
-                      <span
-                        className="block h-full rounded-full bg-lime shadow-[0_0_12px_rgba(168,255,0,0.6)]"
-                        style={{ width: `${(n / maxInStage) * 100}%` }}
-                      />
+                    <span className="h-2 overflow-hidden rounded-full bg-card-2">
+                      <span className="block h-full rounded-full bg-accent" style={{ width: `${(n / maxInStage) * 100}%` }} />
                     </span>
-                    <span className={`h-num text-right text-2xl ${n ? "" : "text-faint"}`}>{n}</span>
+                    <span className={`text-right font-medium tabular-nums ${n ? "" : "text-faint"}`}>{n}</span>
                   </li>
                 );
               })}
             </ul>
           )}
-        </section>
+        </Section>
 
-        <section className="reveal">
-          <div className="mb-6 flex items-baseline justify-between">
-            <h2 className="h-display text-[2rem]">Needs attention</h2>
-            <span className="kicker-num">14-DAY RULE</span>
-          </div>
+        <Section title="Needs attention">
           {stalled.length === 0 ? (
-            <Empty>Nothing stalled. Every open deal has seen activity in the last two weeks.</Empty>
+            <Empty>Nothing stalled. Every open deal has activity in the last 14 days.</Empty>
           ) : (
-            <ul className="hairline-list border-y border-line">
+            <ul className="hairline-list -my-2">
               {stalled.map((d) => (
-                <li key={d.id} className="flex items-center justify-between gap-4 py-4">
+                <li key={d.id} className="flex items-center justify-between gap-4 py-3">
                   <div className="min-w-0">
-                    <Link href={`/deals/${d.id}`} className="link-quiet font-medium">
+                    <Link href={`/deals/${d.id}`} className="link-quiet text-sm font-medium">
                       {d.name}
                     </Link>
-                    <p className="mt-0.5 text-sm text-muted">{d.client?.company ?? d.client?.name ?? "No client"}</p>
+                    <p className="text-sm text-muted">{d.client?.company ?? d.client?.name ?? "No client"}</p>
                   </div>
-                  <div className="flex shrink-0 items-center gap-2">
-                    <StageBadge stage={d.stage} />
-                    <span className="badge badge-coral">{daysSince(d.lastActivityAt)}d quiet</span>
-                  </div>
+                  <span className="badge badge-coral shrink-0">{daysSince(d.lastActivityAt)}d quiet</span>
                 </li>
               ))}
             </ul>
           )}
-        </section>
+        </Section>
 
-        <section className="reveal">
-          <div className="mb-6 flex items-baseline justify-between">
-            <h2 className="h-display text-[2rem]">From your clients</h2>
-            <span className="kicker-num">LIVE FROM SURVEYS</span>
-          </div>
+        <Section title="Client feedback">
           {feedback.length === 0 ? (
-            <Empty>When clients shortlist or comment on a survey you share, it lands here.</Empty>
+            <Empty>When clients shortlist or comment on a survey you share, it appears here.</Empty>
           ) : (
-            <ul className="space-y-3">
+            <ul className="hairline-list -my-2">
               {feedback.map((f, i) => (
-                <li key={i}>
-                  <Link
-                    href={`/deals/${f.dealId}`}
-                    className="panel group block p-5 transition-colors hover:border-white/20 hover:bg-white/[0.035]"
-                  >
-                    <p className="font-serif text-[1.2rem] leading-snug">{f.body}</p>
-                    <p className="mt-3 flex items-center gap-2 text-xs text-faint">
-                      <span className="dot text-lime" /> {relative(f.createdAt)}
-                    </p>
+                <li key={i} className="py-3">
+                  <Link href={`/deals/${f.dealId}`} className="link-quiet text-sm leading-relaxed">
+                    {f.body}
                   </Link>
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-faint">
+                    <span className="dot text-green" /> {relative(f.createdAt)}
+                  </p>
                 </li>
               ))}
             </ul>
           )}
-        </section>
+        </Section>
 
-        <section className="reveal">
-          <div className="mb-6 flex items-baseline justify-between">
-            <h2 className="h-display text-[2rem]">Recently active</h2>
-          </div>
+        <Section title="Recently active">
           {deals.length === 0 ? (
             <Empty>Nothing yet.</Empty>
           ) : (
-            <ul className="hairline-list border-y border-line">
+            <ul className="hairline-list -my-2">
               {deals.slice(0, 6).map((d) => (
-                <li key={d.id} className="flex items-center justify-between gap-4 py-4">
+                <li key={d.id} className="flex items-center justify-between gap-4 py-3">
                   <div className="min-w-0">
-                    <Link href={`/deals/${d.id}`} className="link-quiet truncate font-medium">
+                    <Link href={`/deals/${d.id}`} className="link-quiet truncate text-sm font-medium">
                       {d.name}
                     </Link>
-                    <p className="mt-0.5 text-sm text-muted">{d.client?.company ?? d.client?.name ?? "No client"}</p>
+                    <p className="text-sm text-muted">{d.client?.company ?? d.client?.name ?? "No client"}</p>
                   </div>
                   <div className="flex shrink-0 items-center gap-3">
                     <StageBadge stage={d.stage} />
-                    <span className="hidden w-20 text-right text-xs text-faint sm:block">{relative(d.lastActivityAt)}</span>
+                    <span className="hidden w-16 text-right text-xs text-faint sm:block">{relative(d.lastActivityAt)}</span>
                   </div>
                 </li>
               ))}
             </ul>
           )}
-        </section>
+        </Section>
       </div>
     </>
   );

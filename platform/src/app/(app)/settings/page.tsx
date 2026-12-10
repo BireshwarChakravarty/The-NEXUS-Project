@@ -93,7 +93,7 @@ export default async function SettingsPage() {
                 {aiFakeMode() ? (
                   <span className="badge badge-amber">Test mode</span>
                 ) : aiConfigured() ? (
-                  <span className="badge badge-lime">Connected</span>
+                  <span className="badge badge-green">Connected</span>
                 ) : (
                   <span className="badge badge-coral">No API key</span>
                 )}
@@ -122,7 +122,7 @@ export default async function SettingsPage() {
                     <tr key={r.id}>
                       <td className="font-mono text-xs">{r.service}</td>
                       <td>
-                        <span className={r.status === "ok" ? "badge badge-lime" : "badge badge-coral"} title={r.error ?? undefined}>
+                        <span className={r.status === "ok" ? "badge badge-green" : "badge badge-coral"} title={r.error ?? undefined}>
                           {r.status}
                         </span>
                       </td>

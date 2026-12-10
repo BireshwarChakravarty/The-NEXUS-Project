@@ -6,7 +6,7 @@ import { CopyButton, FormMessage, SubmitButton } from "@/components/forms";
 import type { DealUpdate } from "@/lib/ai/schemas";
 
 const HEALTH = {
-  on_track: { label: "On track", cls: "badge badge-lime" },
+  on_track: { label: "On track", cls: "badge badge-green" },
   at_risk: { label: "At risk", cls: "badge badge-amber" },
   stalled: { label: "Stalled", cls: "badge badge-coral" },
 };
@@ -19,7 +19,7 @@ export function Copilot({ dealId, enabled }: { dealId: string; enabled: boolean 
       <p className="eyebrow mb-1" style={{ color: "var(--blue)" }}>
         Claude · Deal copilot
       </p>
-      <h2 className="h-display text-xl">Draft this week&apos;s client update</h2>
+      <h2 className="text-[0.95rem] font-semibold tracking-tight">Draft this week&apos;s client update</h2>
       <p className="mt-1 text-sm text-muted">
         Reads the requirement, activity log and survey feedback, then drafts an email, next steps and risks for you to
         review.

@@ -93,8 +93,8 @@ export async function addUser(ctx: Ctx, input: unknown) {
 const HEX = /^#[0-9a-fA-F]{6}$/;
 export const BrandingSchema = z.object({
   brandName: z.string().trim().min(1).max(120),
-  primaryColor: z.string().regex(HEX, "Use a hex colour like #A8FF00"),
-  accentColor: z.string().regex(HEX, "Use a hex colour like #4D8FFF"),
+  primaryColor: z.string().regex(HEX, "Use a hex colour like #2B50D9"),
+  accentColor: z.string().regex(HEX, "Use a hex colour like #0F6B5C"),
   logoUrl: z
     .string()
     .trim()

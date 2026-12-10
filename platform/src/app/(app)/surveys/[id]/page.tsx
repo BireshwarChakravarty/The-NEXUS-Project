@@ -25,7 +25,7 @@ export const metadata: Metadata = { title: "Survey" };
 const CLIENT_STATUS: Record<string, { label: string; cls: string }> = {
   none: { label: "No response", cls: "badge" },
   interested: { label: "Interested", cls: "badge badge-blue" },
-  shortlist: { label: "Shortlisted", cls: "badge badge-lime" },
+  shortlist: { label: "Shortlisted", cls: "badge badge-green" },
   rejected: { label: "Passed", cls: "badge badge-coral" },
 };
 
@@ -72,7 +72,7 @@ export default async function SurveyPage({ params }: PageProps<"/surveys/[id]">)
 
       {survey.published ? (
         <div className="card mb-5 flex flex-wrap items-center gap-3 p-4">
-          <span className="badge badge-lime">Live</span>
+          <span className="badge badge-green">Live</span>
           <code className="min-w-0 flex-1 truncate font-mono text-xs text-muted">{shareUrl}</code>
           <CopyButton text={shareUrl} label="Copy client link" />
           <Link className="btn btn-sm" href={`/s/${survey.shareToken}`} target="_blank">
@@ -116,7 +116,7 @@ export default async function SurveyPage({ params }: PageProps<"/surveys/[id]">)
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div>
                           <p className="text-xs text-faint">#{idx + 1}</p>
-                          <h3 className="h-display text-lg">{p.name}</h3>
+                          <h3 className="text-base font-semibold tracking-tight">{p.name}</h3>
                           <p className="text-sm text-muted">{[p.address, p.city, p.submarket].filter(Boolean).join(" · ")}</p>
                         </div>
                         <span className={st.cls}>{st.label}</span>
@@ -202,7 +202,7 @@ export default async function SurveyPage({ params }: PageProps<"/surveys/[id]">)
                   <fieldset className="max-h-80 space-y-1.5 overflow-y-auto">
                     <legend className="sr-only">Properties</legend>
                     {available.map((p) => (
-                      <label key={p.id} className="flex cursor-pointer gap-2 rounded-lg p-1.5 text-sm hover:bg-white/5">
+                      <label key={p.id} className="flex cursor-pointer gap-2 rounded-lg p-1.5 text-sm hover:bg-ink/5">
                         <input type="checkbox" name="propertyId" value={p.id} className="mt-1" />
                         <span>
                           <span className="font-medium">{p.name}</span>
