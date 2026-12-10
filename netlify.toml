@@ -1,0 +1,5 @@
+# The Netlify site serves only the pitch deck. The platform app lives in /platform
+# and is deployed separately (it needs a Node server and a database).
+[build]
+  publish = "deck"
+  command = ""
