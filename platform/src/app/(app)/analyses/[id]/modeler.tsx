@@ -89,7 +89,7 @@ export function Modeler({
             onChange={(e) => update({ ...inputs, options: { ...inputs.options, discountRate: (Number(e.target.value) || 0) / 100 } })}
           />
         </label>
-        <label className="block w-52">
+        <label className="block w-60">
           <span className="label">Discounting</span>
           <select
             className="select"

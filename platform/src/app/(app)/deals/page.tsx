@@ -29,22 +29,22 @@ export default async function DealsPage() {
           ) : null
         }
       />
-      <div className="-mx-5 overflow-x-auto px-5 pb-4 md:-mx-8 md:px-8">
-        <div className="grid auto-cols-[260px] grid-flow-col gap-3">
+      <div className="rise d2 -mx-5 overflow-x-auto px-5 pb-6 md:-mx-10 md:px-10">
+        <div className="grid auto-cols-[272px] grid-flow-col gap-4">
           {DEAL_STAGES.map((stage) => {
             const col = deals.filter((d) => d.stage === stage);
             return (
-              <section key={stage} aria-label={STAGE_META[stage].label} className="rounded-xl bg-surface p-2.5">
-                <header className="mb-2 flex items-baseline justify-between px-1">
-                  <h2 className="text-sm font-semibold">{STAGE_META[stage].label}</h2>
-                  <span className="text-xs text-faint">{col.length}</span>
+              <section key={stage} aria-label={STAGE_META[stage].label} className="rounded-[20px] border border-line bg-white/[0.018] p-3">
+                <header className="mb-3 flex items-baseline justify-between px-1.5 pt-1">
+                  <h2 className="font-serif text-[1.3rem]">{STAGE_META[stage].label}</h2>
+                  <span className="h-num text-lg text-faint">{col.length}</span>
                 </header>
                 <ul className="space-y-2">
                   {col.map((d) => {
                     const stalled = isStalled(d.stage, d.lastActivityAt);
                     return (
-                      <li key={d.id} className="card p-3">
-                        <Link href={`/deals/${d.id}`} className="block font-medium leading-snug hover:underline">
+                      <li key={d.id} className="rounded-2xl border border-line bg-white/[0.03] p-4 transition-colors hover:border-white/20">
+                        <Link href={`/deals/${d.id}`} className="link-quiet font-medium leading-snug">
                           {d.name}
                         </Link>
                         <p className="mt-0.5 truncate text-xs text-muted">

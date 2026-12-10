@@ -2,7 +2,11 @@ import { expect, test, type Page } from "@playwright/test";
 
 const SHOTS = process.env.E2E_SCREENSHOTS;
 async function shot(page: Page, name: string) {
-  if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true });
+  if (!SHOTS) return;
+  // Scroll-driven reveals depend on the viewport; reduced motion shows everything for full-page captures.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true });
+  await page.emulateMedia({ reducedMotion: null });
 }
 
 const CSV = [
