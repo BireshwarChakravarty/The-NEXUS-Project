@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "25mb",
     },
   },
+  // Migrations are applied at runtime, so ship them with every server bundle.
+  outputFileTracingIncludes: { "/**": ["./drizzle/**/*"] },
   poweredByHeader: false,
   async headers() {
     return [

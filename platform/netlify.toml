@@ -1,0 +1,19 @@
+# Netlify settings for the Nexus app. Create a separate Netlify site with
+# "Base directory" set to `platform`; Netlify then reads this file. The repo-root
+# netlify.toml keeps serving the pitch deck on its own site.
+#
+# Next.js is detected automatically and runs on Netlify's Next.js runtime.
+# Set DATABASE_URL (Neon) and ANTHROPIC_API_KEY in the site's environment
+# variables; see README.md.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# Database migrations are read at runtime from ./drizzle.
+[functions]
+  included_files = ["drizzle/**"]

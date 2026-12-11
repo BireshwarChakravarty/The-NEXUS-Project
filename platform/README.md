@@ -60,6 +60,17 @@ npm run typecheck && npm run lint
 
 Any Node host works: Vercel, Render, Fly or a container. Set `DATABASE_URL` to a managed Postgres (Neon, Supabase, RDS) and `ANTHROPIC_API_KEY`. Migrations in `drizzle/` apply on first request. After changing `src/db/schema.ts`, run `npm run db:generate` to add a migration. Lease abstraction can take a few minutes on long leases, so the route allows up to 300 s; make sure your host's function timeout allows it.
 
+### Netlify + Neon
+
+`netlify.toml` in this folder holds the build settings.
+
+1. In Neon, create a project and copy the **pooled** connection string (it contains `-pooler` and ends with `?sslmode=require`).
+2. In Netlify, choose **Add new project → Import an existing project**, pick this repository, and set **Base directory** to `platform`. Leave the build command and publish directory as `netlify.toml` sets them.
+3. Before the first deploy, add environment variables: `DATABASE_URL` (the Neon string) and `ANTHROPIC_API_KEY`. Mark both as secret.
+4. Deploy. The first request creates the tables.
+
+Netlify serverless limits apply. Very large lease PDF uploads and the longest AI lease abstractions can exceed the request size and time limits on Netlify's plans. If they do, host the app on a long-running Node server instead.
+
 ## Layout
 
 ```
